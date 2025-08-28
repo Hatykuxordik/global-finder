@@ -1,0 +1,29 @@
+{
+  "name": "Global Finder: Explore Countries Worldwide",
+  "short_name": "Global Finder",
+  "description": "Discover detailed information about any country in the world. Get real-time data, weather, currency rates, and more.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "reference", "travel"],
+  "lang": "en",
+  "scope": "/",
+  "prefer_related_applications": false
+}
+
