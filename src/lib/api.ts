@@ -204,13 +204,28 @@ export interface NewsItem {
 }
 
 export const newsApi = {
-  // GNews API for live news
-  async getGlobalNews(): Promise<NewsItem[]> {
+  // GNews API for live news, now accepting a country parameter
+  async getGlobalNews(country: string): Promise<NewsItem[]> {
     try {
+      // Sanitize country input and convert to country code if necessary
+      // Note: GNews API expects a two-letter country code (e.g., "us" for United States)
+      // For simplicity, we'll assume country is a name and requires mapping to code
+      // In a production app, you'd use a proper country name to code mapping
+      const countryCodeMap: { [key: string]: string } = {
+        // Add more mappings as needed
+        "united states": "us",
+        "united kingdom": "gb",
+        canada: "ca",
+        australia: "au",
+        // Add other countries here
+      };
+      const normalizedCountry = country.toLowerCase();
+      const countryCode = countryCodeMap[normalizedCountry] || "us"; // Fallback to 'us' if no match
+
       const response = await fetch(
-        `https://gnews.io/api/v4/top-headlines?lang=en&topic=world&token=72e033c97a7151d93ff82bc4e49f2f81`
+        `https://gnews.io/api/v4/top-headlines?lang=en&country=${countryCode}&topic=world&token=72e033c97a7151d93ff82bc4e49f2f81`
       );
-      if (!response.ok) throw new Error("Failed to get global news");
+      if (!response.ok) throw new Error(`Failed to get news for ${country}`);
       const data = await response.json();
       return (
         data.articles?.slice(0, 10).map((article: any) => ({
@@ -224,7 +239,7 @@ export const newsApi = {
         })) || []
       );
     } catch (error) {
-      console.error("Error getting global news:", error);
+      console.error(`Error getting news for ${country}:`, error);
       return [];
     }
   },

@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
@@ -19,21 +20,20 @@ export default function NewsPage() {
   >("news");
   const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(false);
+
   useEffect(() => {
     const fetchNews = async () => {
       setLoading(true);
       try {
         let data: NewsItem[] = [];
         if (activeTab === "news") {
-          // Fetch live global news from GNews API
-          data = await newsApi.getGlobalNews();
+          // Fetch live global news from GNews API with a default country
+          data = await newsApi.getGlobalNews("United States");
         } else if (activeTab === "employment") {
-          // For employment, you would integrate a real job API here.
-          // For now, it uses sample data.
+          // Fetch employment opportunities
           data = await newsApi.getEmploymentOpportunities();
         } else if (activeTab === "scholarship") {
-          // For scholarships, you would integrate a real scholarship API here.
-          // For now, it uses sample data.
+          // Fetch scholarship opportunities
           data = await newsApi.getScholarshipOpportunities();
         }
         setNewsItems(data);
@@ -46,6 +46,7 @@ export default function NewsPage() {
     };
     fetchNews();
   }, [activeTab]);
+
   const formatDate = (dateString: string) => {
     try {
       return new Date(dateString).toLocaleDateString("en-US", {
@@ -57,6 +58,7 @@ export default function NewsPage() {
       return dateString; // Return original if invalid date
     }
   };
+
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case "news":
@@ -69,6 +71,7 @@ export default function NewsPage() {
         return <Globe className="text-gray-600" size={20} />;
     }
   };
+
   const tabs = [
     { id: "news", label: "Global News", icon: Newspaper, color: "blue" },
     { id: "employment", label: "Employment", icon: Briefcase, color: "green" },
@@ -79,6 +82,7 @@ export default function NewsPage() {
       color: "purple",
     },
   ];
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-indigo-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -103,6 +107,7 @@ export default function NewsPage() {
             and scholarship programs from around the world.
           </p>
         </motion.div>
+
         {/* Tab Navigation */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -132,6 +137,7 @@ export default function NewsPage() {
             </div>
           </div>
         </motion.div>
+
         {/* Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -220,6 +226,7 @@ export default function NewsPage() {
             </div>
           )}
         </motion.div>
+
         {/* Call to Action */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

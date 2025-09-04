@@ -10,7 +10,20 @@ import { cn } from "@/lib/utils";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+  
+  // Handle theme context gracefully
+  let theme = 'light';
+  let toggleTheme = () => {};
+  
+  try {
+    const themeContext = useTheme();
+    theme = themeContext.theme;
+    toggleTheme = themeContext.toggleTheme;
+  } catch (error) {
+    // Theme context not available, use defaults
+    console.warn('Theme context not available, using default theme');
+  }
+  
   const pathname = usePathname();
 
   const toggleMenu = () => {

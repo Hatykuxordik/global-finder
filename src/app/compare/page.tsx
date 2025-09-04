@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { 
@@ -25,7 +25,7 @@ interface ComparisonCountry extends Country {
   exchangeRate?: number;
 }
 
-export default function ComparePage() {
+function ComparePageContent() {
   const searchParams = useSearchParams();
   const [countries, setCountries] = useState<ComparisonCountry[]>([]);
   const [exchangeRates, setExchangeRates] = useState<CurrencyRate | null>(null);
@@ -447,6 +447,20 @@ export default function ComparePage() {
         )}
       </div>
     </div>
+  );
+}
+
+
+export default function ComparePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+      <div className="text-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto"></div>
+        <p className="mt-4 text-gray-600">Loading...</p>
+      </div>
+    </div>}>
+      <ComparePageContent />
+    </Suspense>
   );
 }
 

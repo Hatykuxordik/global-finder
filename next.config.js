@@ -14,7 +14,7 @@ const nextConfig = {
   compress: true,
   
   // Enable static optimization
-  trailingSlash: false,
+  trailingSlash: false
 };
 
 module.exports = nextConfig;
